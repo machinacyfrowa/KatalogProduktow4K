@@ -34,6 +34,15 @@ namespace KatalogProduktow4K
             produkty.Add(new Produkt { Nazwa = "Lalka (powieść)", Cena = 39, Ilosc = 25, Kategoria = "Książki" });
             produkty.Add(new Produkt { Nazwa = "Atlas świata", Cena = 89, Ilosc = 0, Kategoria = "Książki" });
             produkty.Add(new Produkt { Nazwa = "Krzesło biurowe", Cena = 650, Ilosc = 4, Kategoria = "Meble" });
+            
+            List<Produkt> tanieProdukty = new List<Produkt>();
+            foreach (var produkt in produkty)
+            {
+                if (produkt.Cena < 100)
+                {
+                    tanieProdukty.Add(produkt);
+                }
+            }
             //ListaProduktow.ItemsSource = produkty;
             //zamiast przypisywać itemsource możemmy ustalić kontekst danych dla całego okna,
             //wtedy wszystkie kontrolki w tym oknie mogą korzystać z tego kontekstu
