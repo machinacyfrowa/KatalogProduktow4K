@@ -43,7 +43,16 @@ namespace KatalogProduktow4K
                     tanieProdukty.Add(produkt);
                 }
             }
+            //albo w formie LINQ:
+            var tanieProduktyLinq = produkty.Where(p => p.Cena < 100).ToList();
+            //mogę to jeszcze posortować po cenie rosnąco:
+            var tanieProduktyLinqSorted = tanieProduktyLinq.OrderBy(p => p.Cena).ToList();
             //ListaProduktow.ItemsSource = produkty;
+            //produkty z kategorii "Elektronika" do innej listy:
+            var elektronikaProdukty = produkty.Where(p => p.Kategoria == "Elektronika").ToList();
+            //jeśli nie wiesz czy w kolekcji coś jest to możesz użyć FirstOrDefault,
+            //który zwróci null jeśli nie znajdzie elementu
+            var pierwszyProdukt = produkty.FirstOrDefault(p => p.Kategoria == "Elektronika");
             //zamiast przypisywać itemsource możemmy ustalić kontekst danych dla całego okna,
             //wtedy wszystkie kontrolki w tym oknie mogą korzystać z tego kontekstu
             //i przez to czytać dane z właściwości tego okna (czyli z MainWindow)
@@ -132,6 +141,21 @@ namespace KatalogProduktow4K
             p.Cena = cena;
             p.Ilosc = ilosc;
             WynikTextBlock.Text = $"Zapisano zmiany dla produktu: {p.Nazwa}";
+        }
+        private void LinqTest(object sender, RoutedEventArgs e)
+        {
+            //selectem zmieniamy produkt na jego nazwe
+            //(wybieramy sobie nazwę z obiektu Produkt)
+            //zmienna będzie zawierała wszystkie nazwy produktów,
+            //których ilość jest równa 0
+            //najpierw wybierz produkty które mają ilość równą 0
+            List<Produkt> braki = produkty.Where(p => p.Ilosc == 0).ToList();
+            //a następnie wybierz ich nazwy
+            List<String> brakiNazwy = braki.Select(p => p.Nazwa).ToList();
+            //połącz wszystkie nazwy produktów w jeden string, oddzielając je przecinkiem
+            string brakNaStanie = String.Join(", ", braki);
+
+
         }
     }
 }
