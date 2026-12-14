@@ -68,6 +68,9 @@ namespace KatalogProduktow4K
             //wypełniamy sobie wybór kategorii w ComboBoxie, żeby można było filtrować produkty po kategorii
             FiltrKategoriiComboBox.ItemsSource = new string[] { "Wszystkie", "Elektronika", "Odzież", "Książki", "Meble" };
             FiltrKategoriiComboBox.SelectedIndex = 0; //wybierz "Wszystkie" jako domyślnie
+            //wypełniamy comboboxa od sortowania
+            SortowanieComboBox.ItemsSource = new string[] { "Brak", "Alfabetycznie", "Cena rosnąco", "Cena malejąco" };
+            SortowanieComboBox.SelectedIndex = 0; //wybierz "Brak" jako domyślnie
         }
         //metoda sprawdzająca każdy obiekt czy pasuje do filtra, jeśli pasuje to zwraca true, jeśli nie to false
         private bool PasujeDoFiltra(object o)
@@ -203,6 +206,29 @@ namespace KatalogProduktow4K
             MessageBox.Show(finalnyTekst, "Wyniki LINQ", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
+        private void SortowanieComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            //sprawdzamy czy widok jest ok
+            if (widok == null) return;
 
+            //czyścimy poprzednie sortowanie
+            widok.SortDescriptions.Clear();
+            //nakładamy odpowiednie sortowanie w zależności od wybranej opcji w ComboBoxie
+            switch (SortowanieComboBox.SelectedItem as string)
+            {
+                case "Alfabetycznie":
+                    widok.SortDescriptions.Add(new SortDescription("Nazwa", ListSortDirection.Ascending));
+                    break;
+                case "Cena rosnąco":
+                    widok.SortDescriptions.Add(new SortDescription("Cena", ListSortDirection.Ascending));
+                    break;
+                case "Cena malejąco":
+                    widok.SortDescriptions.Add(new SortDescription("Cena", ListSortDirection.Descending));
+                    break;
+                default:
+                    // Brak sortowania
+                    break;
+            }
+        }
     }
 }
