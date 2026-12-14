@@ -65,6 +65,9 @@ namespace KatalogProduktow4K
             //deklarujemy jaka metoda będzie sprawdzać czy dany obiekt pasuje do filtra,
             //jeśli pasuje to będzie wyświetlany w liście, jeśli nie to nie
             widok.Filter = PasujeDoFiltra;
+            //wypełniamy sobie wybór kategorii w ComboBoxie, żeby można było filtrować produkty po kategorii
+            FiltrKategoriiComboBox.ItemsSource = new string[] { "Wszystkie", "Elektronika", "Odzież", "Książki", "Meble" };
+            FiltrKategoriiComboBox.SelectedIndex = 0; //wybierz "Wszystkie" jako domyślnie
         }
         //metoda sprawdzająca każdy obiekt czy pasuje do filtra, jeśli pasuje to zwraca true, jeśli nie to false
         private bool PasujeDoFiltra(object o)
@@ -73,10 +76,13 @@ namespace KatalogProduktow4K
             if (o is not Produkt p) return false;
             //usuwamy spacje z początku i końca, zamieniamy na małe litery
             string szukanaNazwa = SzukajTextBox.Text.Trim().ToLower();
-            //jeśli szukanaNazwa jest pusta to wszystkie produkty pasują do filtra
-            if (string.IsNullOrEmpty(szukanaNazwa)) return true;
-            //sprawdzamy czy nazwa produktu zawiera szukaną nazwę
-            return p.Nazwa.ToLower().Contains(szukanaNazwa);
+            //nazwa pasuje jeśli jest pusta lub zawiera szukaną frazę (czyli jeśli użytkownik nic nie wpisał to wszystkie produkty pasują)
+            bool nazwaPasuje = string.IsNullOrEmpty(szukanaNazwa) || p.Nazwa.ToLower().Contains(szukanaNazwa);
+            //kategoria pasuje jeśli wybrano "Wszystkie" lub jeśli kategoria produktu jest równa wybranej kategorii
+            bool kategoriaPasuje = FiltrKategoriiComboBox.SelectedItem as string == "Wszystkie" || 
+                                        p.Kategoria == FiltrKategoriiComboBox.SelectedItem as string;
+            //produkt pasuje do filtra jeśli zarówno nazwa pasuje jak i kategoria pasuje
+            return nazwaPasuje && kategoriaPasuje;
         }
         private void SzukajTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
