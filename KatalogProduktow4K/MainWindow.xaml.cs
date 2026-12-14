@@ -60,15 +60,28 @@ namespace KatalogProduktow4K
             //i przez to czytać dane z właściwości tego okna (czyli z MainWindow)
             //takie jak public ObservableCollection<Produkt> produkty { get; set; }
             DataContext = this;
+            //tworzymy widok dla kolekcji ObservableCollection, który pozwala na filtrowanie i sortowanie
             widok = CollectionViewSource.GetDefaultView(produkty);
+            //deklarujemy jaka metoda będzie sprawdzać czy dany obiekt pasuje do filtra,
+            //jeśli pasuje to będzie wyświetlany w liście, jeśli nie to nie
             widok.Filter = PasujeDoFiltra;
         }
         //metoda sprawdzająca każdy obiekt czy pasuje do filtra, jeśli pasuje to zwraca true, jeśli nie to false
         private bool PasujeDoFiltra(object o)
         {
-            return true;
+            //jeżeli nasz obiekt nie jest typu Produkt to nie pasuje do filtra
+            if (o is not Produkt p) return false;
+            //usuwamy spacje z początku i końca, zamieniamy na małe litery
+            string szukanaNazwa = SzukajTextBox.Text.Trim().ToLower();
+            //jeśli szukanaNazwa jest pusta to wszystkie produkty pasują do filtra
+            if (string.IsNullOrEmpty(szukanaNazwa)) return true;
+            //sprawdzamy czy nazwa produktu zawiera szukaną nazwę
+            return p.Nazwa.ToLower().Contains(szukanaNazwa);
         }
-
+        private void SzukajTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            widok?.Refresh(); //odświeżamy widok, żeby zastosować filtr
+        }
         private void Oblicz(object sender, RoutedEventArgs e)
         {
             // || cena < 0 — TryParse przepuści -5, więc ujemne trzeba odrzucić osobno
@@ -179,5 +192,7 @@ namespace KatalogProduktow4K
 
             MessageBox.Show(finalnyTekst, "Wyniki LINQ", MessageBoxButton.OK, MessageBoxImage.Information);
         }
+
+
     }
 }
