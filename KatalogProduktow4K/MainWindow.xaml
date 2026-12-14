@@ -54,7 +54,8 @@
                 <TextBox x:Name="SzukajTextBox" Width="120" VerticalAlignment="Center"
                          TextChanged="SzukajTextBox_TextChanged"/>
                 <ComboBox x:Name="FiltrKategoriiComboBox" Width="120" 
-                          VerticalAlignment="Center" Margin="10,0,0,0"/>
+                          VerticalAlignment="Center" Margin="10,0,0,0"
+                          SelectionChanged="FiltrKategoriiComboBox_SelectionChanged"/>
                 <ComboBox x:Name="SortowanieComboBox" Width="120" 
                           VerticalAlignment="Center" Margin="10,0,0,0"/>
             </StackPanel>

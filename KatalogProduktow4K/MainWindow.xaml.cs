@@ -88,6 +88,10 @@ namespace KatalogProduktow4K
         {
             widok?.Refresh(); //odświeżamy widok, żeby zastosować filtr
         }
+        private void FiltrKategoriiComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            widok?.Refresh(); //odświeżamy widok, żeby zastosować filtr
+        }
         private void Oblicz(object sender, RoutedEventArgs e)
         {
             // || cena < 0 — TryParse przepuści -5, więc ujemne trzeba odrzucić osobno
