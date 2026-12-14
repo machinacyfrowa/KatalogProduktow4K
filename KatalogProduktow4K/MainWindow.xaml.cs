@@ -10,6 +10,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Collections.ObjectModel;
 using System.Net.Http.Headers;
+using System.ComponentModel;
 
 namespace KatalogProduktow4K
 {
@@ -21,6 +22,7 @@ namespace KatalogProduktow4K
         //jeżeli potrzebujemy skorzystać z czegoś przez data binding, to musi publiczne i 
         //musi być własnością (property), a nie polem (field) - musi mieć get i set
         public ObservableCollection<Produkt> produkty { get; set; } = new ObservableCollection<Produkt>();
+        private ICollectionView widok;
         public MainWindow()
         {
             InitializeComponent();
@@ -58,6 +60,13 @@ namespace KatalogProduktow4K
             //i przez to czytać dane z właściwości tego okna (czyli z MainWindow)
             //takie jak public ObservableCollection<Produkt> produkty { get; set; }
             DataContext = this;
+            widok = CollectionViewSource.GetDefaultView(produkty);
+            widok.Filter = PasujeDoFiltra;
+        }
+        //metoda sprawdzająca każdy obiekt czy pasuje do filtra, jeśli pasuje to zwraca true, jeśli nie to false
+        private bool PasujeDoFiltra(object o)
+        {
+            return true;
         }
 
         private void Oblicz(object sender, RoutedEventArgs e)
